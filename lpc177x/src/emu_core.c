@@ -298,3 +298,5 @@ void NVIC_SystemReset(void)                    { emu_log(MHE_LOG_WARNING, "syste
 
 void __enable_irq(void)  { vPortEnableInterrupts(); }
 void __disable_irq(void) { vPortDisableInterrupts(); }
+/* the exception number: an interrupt handler runs as some IRQ (16 and up), a task in thread mode (0) */
+uint32_t __get_IPSR(void) { return emu_in_isr() ? 16 : 0; }
